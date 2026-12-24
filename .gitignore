@@ -1,30 +1,19 @@
+# 上游 .gitignore 全局忽略 *.wav / /data/ /run*，这里按需放行本目录的数据
+# （后加载的 .gitignore 可以覆盖上层的忽略规则）
+!*.wav
+!*.pt
+
+# 权重不进库（约 4.6 GB）：model/OmniVoice、model/whisper-large-v3-turbo
+model/*
+!model/song_voice.pt
+
+# 生成物 / 日志 / 缓存
+runs/
 __pycache__/
 *.pyc
-*.pyo
-*.egg-info/
-*.egg
-dist/
-build/
-.venv/
-.env
-.DS_Store
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-*.so
-/.cache*
-/exp*/
-/.tmp/
-/results/
-/data/
-/download
-/local/
-/run*
-example.py
-results/
-examples/data*
-examples/download*
-examples/exp*
-.claude/
-*.wav
-*.jsonl
+data/autoread/
+data/samples/*_segs/
+*.log
+
+# QQ / songbot 接入脚本：本地保留，不入库（本项目只做声音克隆本身）
+integrations/
